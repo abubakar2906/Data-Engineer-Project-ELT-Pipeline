@@ -29,7 +29,7 @@ ELT Pipeline/
   elt/
     elt_script.py              # Python orchestration script (pg_isready, pg_dump, psql)
     data_dump.sql              # (another copy inside elt/)
-    custom_postgres/           # dbt starter project README only
+    custom_postgres/           # dbt project (models, macros, sources.yml, schema.yml)
     logs/                      # logs folder (empty)
   source_db_init/
     init.sql                   # Schema + seed data for the source DB
@@ -77,11 +77,13 @@ psql -U postgres -d destination_db -f "ELT Pipeline/data_dump.sql"
 ```
 
 ### Windows notes
-The script currently includes a Windows-style default:
+On Linux/macOS the script calls `pg_dump`/`psql` straight from PATH. On Windows it falls back to a
+default install directory:
 ```python
 pg_bin = r"C:\Program Files\PostgreSQL\18\bin"
 ```
-If you installed PostgreSQL elsewhere, update that path. From PowerShell or cmd:
+If you installed PostgreSQL elsewhere, set the `PG_BIN` environment variable to your install's `bin`
+folder instead of editing the script. From PowerShell or cmd:
 ```powershell
 createdb -U postgres source_db
 createdb -U postgres destination_db
@@ -95,11 +97,11 @@ python "ELT Pipeline\elt\elt_script.py"
   - A configured ~/.pgpass (or %APPDATA%\postgresql\pgpass.conf on Windows), or
   - Modifying the script to set PGPASSWORD or use environment variables.
 - Recommended improvements:
-  - Replace hard-coded paths and credentials in `elt_script.py` with environment variables (PGHOST, PGUSER, PGPASSWORD, PGDATABASE) or a small config file.
-  - Use argparse for CLI flags (source/destination connection strings) and prefer binaries on PATH first, falling back to `pg_bin`.
+  - Replace hard-coded credentials in `elt_script.py` with environment variables (PGHOST, PGUSER, PGPASSWORD, PGDATABASE) or a small config file.
+  - Use argparse for CLI flags (source/destination connection strings).
 
 ## Troubleshooting
-- "pg_isready: command not found": ensure pg_isready is in PATH or set `pg_bin` correctly.
+- "pg_isready: command not found": ensure `pg_isready` is on PATH (Linux/macOS), or set `PG_BIN` to your PostgreSQL `bin` folder (Windows).
 - Authentication errors: configure .pgpass, change pg_hba.conf to allow trusted local connections, or update the script to use secure env-based credentials.
 - Permission errors creating DBs: run `createdb` as the Postgres superuser (`sudo -u postgres createdb ...`) or connect with a user that has CREATEDB privileges.
 

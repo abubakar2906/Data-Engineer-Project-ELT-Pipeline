@@ -39,8 +39,8 @@ models:
         tests:
           - unique
           - not_null
-      - name: name
-        description: "First name of the actor."
+      - name: actor_name
+        description: "Name of the actor."
 
 
   - name: film_actors
@@ -88,12 +88,8 @@ models:
         tests:
           - not_null
 
-      - name: actor_count
-        description: "The number of actors in the film."
-        tests:
-          - not_null
+      - name: rating_category
+        description: "Bucketed label derived from user_rating (Excellent/Good/Average/Poor)."
 
-      - name: avg_actor_rating
-        description: "The average rating of films that the actors of this film have acted in."
-        tests:
-          - not_null
+      - name: actors
+        description: "Actors in the film, concatenated into a single string."

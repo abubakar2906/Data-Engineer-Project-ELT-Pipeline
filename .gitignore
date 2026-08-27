@@ -1,0 +1,14 @@
+# dbt / ELT run artifacts
+logs/
+target/
+dbt_packages/
+
+# Python
+__pycache__/
+*.pyc
+
+# Linter/formatter caches
+.ruff_cache/
+
+# Editor/OS
+.DS_Store
